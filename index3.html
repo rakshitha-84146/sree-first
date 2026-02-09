@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Bujuluuu ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff1f4, #ffe6eb);
+      color: #333;
+      overflow-x: hidden;
+    }
+    section { padding: 80px 20px; max-width: 1000px; margin: auto; }
+
+    .hero {
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #c2185b;
+      margin-bottom: 20px;
+    }
+
+    .quiz {
+      position: relative;
+      height: 120px;
+    }
+
+    .quiz button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease, left 0.2s ease, top 0.2s ease;
+      position: relative;
+    }
+
+    .yes {
+      background: #c2185b;
+      color: white;
+    }
+    .yes:hover { transform: scale(1.05); }
+
+    .no {
+      background: #ddd;
+      color: #888;
+      position: absolute;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      font-family: 'Playfair Display', serif;
+      color: #c2185b;
+    }
+
+    .letter {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .ending {
+      text-align: center;
+      font-size: 1.4rem;
+      font-family: 'Playfair Display', serif;
+      color: #880e4f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    .hidden { display: none; }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: float 6s infinite ease-in;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) translateX(30px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- QUIZ SECTION -->
+  <section class="hero" id="quizSection">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="quiz">
+      <button class="yes" onclick="enterSite()">Of course baby ❤️</button>
+      <button class="no" id="noBtn">NEVER 😏</button>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <div id="mainContent" class="hidden">
+
+    <section class="hero">
+      <h1>Happy Valentine’s Day, Bujuluuu ❤️</h1>
+      <p>From your forever admirer — Kanna</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">A Letter From My Heart 💌</h2>
+      <div class="letter">
+        <p>
+          My dearest Bujuluuu,<br><br>
+          Even though miles separate us today, not a single moment passes where I don’t feel close to you.
+          You are my comfort, my strength, and my safest place — even from across the world.
+          <br><br>
+          Loving you has been the most beautiful journey of my life. Every laugh, every memory, every little moment with you lives in my heart.
+          No distance, no time, and no circumstance can ever change what I feel for you.
+          <br><br>
+          This little website is just a small reminder of something very big — that you are deeply, endlessly, and forever loved.
+          <br><br>
+          Always yours,<br>
+          <strong>Kanna ❤️</strong>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Always Us ✨</h2>
+      <p class="ending">
+        No matter how far you are,<br>
+        my heart knows exactly where it belongs.<br><br>
+        Counting every day until I can hold you again 💕
+      </p>
+    </section>
+
+    <footer>
+      Made with infinite love 💖 — Kanna
+    </footer>
+
+  </div>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function enterSite() {
+      document.getElementById('quizSection').style.display = 'none';
+      document.getElementById('mainContent').classList.remove('hidden');
+
+      const music = document.getElementById('bgMusic');
+      music.play();
+
+      setTimeout(() => {
+        alert("You’re stuck with me forever, Bujuluuu ❤️\nHappy Valentine’s Day 💕");
+      }, 1500);
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
